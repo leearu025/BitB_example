@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser in the Browser (BitB) – Security Demo</title>
+    <meta name="description" content="Browser in the Browser phishing technique educational demonstration">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="disclaimer-banner" id="disclaimerBanner">
+        <div class="disclaimer-content">
+            <span class="disclaimer-icon">⚠️</span>
+            <p><strong>Educational Purpose Only</strong> — 이 데모는 Browser-in-the-Browser(BitB) 피싱 기법을 교육 목적으로 시연합니다. 실제 데이터는 전송되지 않습니다.</p>
+            <button class="disclaimer-close" id="disclaimerClose">확인</button>
+        </div>
+    </div>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <main class="main-container">
+        <section class="hero-section">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Security Research Demo
+            </div>
+            <h1 class="hero-title">
+                Browser <span class="gradient-text">in the</span> Browser
+            </h1>
+            <p class="hero-subtitle">
+                OAuth 팝업 윈도우를 완벽하게 위조하는 피싱 기법의 시연입니다.<br>
+                아래 버튼을 클릭하여 가짜 인증 팝업이 어떻게 작동하는지 확인하세요.
+            </p>
+        </section>
+
+        <section class="demo-cards">
+            <div class="demo-card" id="googleCard">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <div class="card-icon google-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                    </div>
+                    <h3>Google OAuth</h3>
+                </div>
+                <p class="card-desc">Google 로그인 팝업을 시뮬레이션합니다</p>
+                <button class="signin-btn google-btn" onclick="openBitBPopup('google')">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    Sign in with Google
+                </button>
+            </div>
+
+            <div class="demo-card" id="microsoftCard">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <div class="card-icon microsoft-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26">
+                            <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+                            <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
+                            <rect x="1" y="13" width="10" height="10" fill="#00A4EF"/>
+                            <rect x="13" y="13" width="10" height="10" fill="#FFB900"/>
+                        </svg>
+                    </div>
+                    <h3>Microsoft OAuth</h3>
+                </div>
+                <p class="card-desc">Microsoft 로그인 팝업을 시뮬레이션합니다</p>
+                <button class="signin-btn microsoft-btn" onclick="openBitBPopup('microsoft')">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+                        <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
+                        <rect x="1" y="13" width="10" height="10" fill="#00A4EF"/>
+                        <rect x="13" y="13" width="10" height="10" fill="#FFB900"/>
+                    </svg>
+                    Sign in with Microsoft
+                </button>
+            </div>
+
+            <div class="demo-card" id="appleCard">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <div class="card-icon apple-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="white">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                    </div>
+                    <h3>Apple OAuth</h3>
+                </div>
+                <p class="card-desc">Apple 로그인 팝업을 시뮬레이션합니다</p>
+                <button class="signin-btn apple-btn" onclick="openBitBPopup('apple')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                    </svg>
+                    Sign in with Apple
+                </button>
+            </div>
+        </section>
+
+        <div class="theme-controls">
+            <button class="theme-toggle-btn" id="themeToggle" title="Toggle Windows/macOS style">
+                <span class="theme-label" id="themeLabel">Windows 스타일</span>
+                <div class="toggle-track">
+                    <div class="toggle-thumb"></div>
+                </div>
+                <span class="theme-label" id="themeLabelAlt">macOS 스타일</span>
+            </button>
+        </div>
+
+        <section class="info-section">
+            <div class="info-card">
+                <div class="info-icon">🔍</div>
+                <h3>어떻게 작동하나요?</h3>
+                <p>BitB는 HTML/CSS로 브라우저 창을 완벽하게 재현하여, 사용자에게 실제 OAuth 팝업처럼 보이게 합니다. 주소 표시줄, SSL 아이콘, 윈도우 컨트롤까지 모두 위조됩니다.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🛡️</div>
+                <h3>어떻게 방어하나요?</h3>
+                <p>팝업 창을 현재 브라우저 바깥으로 드래그해 보세요. 진짜 팝업은 브라우저 밖으로 이동 가능하지만, BitB 팝업은 불가능합니다. 또한 비밀번호 관리자를 사용하면 도메인 불일치를 감지할 수 있습니다.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📊</div>
+                <h3>왜 위험한가요?</h3>
+                <p>전통적인 피싱과 달리 주소 표시줄까지 위조하기 때문에 URL 확인만으로는 구별하기 어렵습니다. 실제 도메인이 표시되므로 보안 교육을 받은 사용자도 속을 수 있습니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="bitb-overlay" id="bitbOverlay"></div>
+
+    <div class="bitb-window" id="bitbGoogle" style="display:none;">
+        <div class="bitb-titlebar windows-titlebar" id="googleTitlebar">
+            <div class="titlebar-left">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='%234285F4'/%3E%3Cpath d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='%2334A853'/%3E%3Cpath d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='%23FBBC05'/%3E%3Cpath d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='%23EA4335'/%3E%3C/svg%3E" alt="" class="titlebar-favicon">
+                <span class="titlebar-title">Sign in – Google Accounts</span>
+            </div>
+            <div class="titlebar-controls windows-controls">
+                <button class="win-btn win-minimize" tabindex="-1">
+                    <svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg>
+                </button>
+                <button class="win-btn win-maximize" tabindex="-1">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0" y="0" width="10" height="10" stroke="currentColor" fill="none" stroke-width="1"/></svg>
+                </button>
+                <button class="win-btn win-close" tabindex="-1" onclick="closeBitBPopup('google')">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><line x1="0" y1="0" x2="10" y2="10" stroke="currentColor" stroke-width="1.2"/><line x1="10" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+                </button>
+            </div>
+            <div class="titlebar-controls macos-controls" style="display:none;">
+                <button class="mac-btn mac-close" onclick="closeBitBPopup('google')"></button>
+                <button class="mac-btn mac-minimize"></button>
+                <button class="mac-btn mac-maximize"></button>
+            </div>
+        </div>
+        <div class="bitb-addressbar">
+            <div class="addressbar-nav">
+                <button class="nav-btn" tabindex="-1" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.65 8A5.65 5.65 0 1 1 8 2.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 2.35V5.5L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+            <div class="addressbar-url">
+                <svg class="lock-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <rect x="2.5" y="6" width="9" height="6.5" rx="1.5" stroke="#15803d" stroke-width="1.3" fill="none"/>
+                    <path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#15803d" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                </svg>
+                <span class="url-text">
+                    <span class="url-protocol">https://</span>accounts.google.com<span class="url-path">/o/oauth2/auth?client_id=xxxx&redirect_uri=...</span>
+                </span>
+            </div>
+            <div class="addressbar-actions">
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="13" r="1" fill="currentColor"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="bitb-content google-content">
+            <div class="google-login-container">
+                <div class="google-form-box">
+                    <div class="google-header">
+                        <svg viewBox="0 0 24 24" width="48" height="48" style="margin-bottom: 8px;">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                        <h2>Sign in</h2>
+                        <p>Use your Google Account</p>
+                    </div>
+                    <div class="google-form">
+                        <div class="input-group">
+                            <input type="email" id="googleEmail" placeholder=" " autocomplete="off">
+                            <label for="googleEmail">Email or phone</label>
+                        </div>
+                        <p class="form-helper">
+                            <a href="#">Forgot email?</a>
+                        </p>
+                        <p class="form-notice">Not your computer? Use Guest mode to sign in privately. <a href="#">Learn more about using Guest mode</a></p>
+                        <div class="form-actions">
+                            <a href="#" class="link-btn">Create account</a>
+                            <button class="primary-btn google-next-btn" onclick="handleGoogleNext()">Next</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="google-footer">
+                    <select class="lang-select">
+                        <option>한국어</option>
+                        <option>English (United States)</option>
+                        <option>日本語</option>
+                    </select>
+                    <div class="footer-links">
+                        <a href="#">Help</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bitb-window" id="bitbMicrosoft" style="display:none;">
+        <div class="bitb-titlebar windows-titlebar" id="microsoftTitlebar">
+            <div class="titlebar-left">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='10' height='10' fill='%23F25022'/%3E%3Crect x='13' y='1' width='10' height='10' fill='%237FBA00'/%3E%3Crect x='1' y='13' width='10' height='10' fill='%2300A4EF'/%3E%3Crect x='13' y='13' width='10' height='10' fill='%23FFB900'/%3E%3C/svg%3E" alt="" class="titlebar-favicon">
+                <span class="titlebar-title">Sign in to your account</span>
+            </div>
+            <div class="titlebar-controls windows-controls">
+                <button class="win-btn win-minimize" tabindex="-1">
+                    <svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg>
+                </button>
+                <button class="win-btn win-maximize" tabindex="-1">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0" y="0" width="10" height="10" stroke="currentColor" fill="none" stroke-width="1"/></svg>
+                </button>
+                <button class="win-btn win-close" tabindex="-1" onclick="closeBitBPopup('microsoft')">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><line x1="0" y1="0" x2="10" y2="10" stroke="currentColor" stroke-width="1.2"/><line x1="10" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+                </button>
+            </div>
+            <div class="titlebar-controls macos-controls" style="display:none;">
+                <button class="mac-btn mac-close" onclick="closeBitBPopup('microsoft')"></button>
+                <button class="mac-btn mac-minimize"></button>
+                <button class="mac-btn mac-maximize"></button>
+            </div>
+        </div>
+        <div class="bitb-addressbar">
+            <div class="addressbar-nav">
+                <button class="nav-btn" tabindex="-1" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.65 8A5.65 5.65 0 1 1 8 2.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 2.35V5.5L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+            <div class="addressbar-url">
+                <svg class="lock-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <rect x="2.5" y="6" width="9" height="6.5" rx="1.5" stroke="#15803d" stroke-width="1.3" fill="none"/>
+                    <path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#15803d" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                </svg>
+                <span class="url-text">
+                    <span class="url-protocol">https://</span>login.microsoftonline.com<span class="url-path">/common/oauth2/v2.0/authorize?client_id=...</span>
+                </span>
+            </div>
+            <div class="addressbar-actions">
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="13" r="1" fill="currentColor"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="bitb-content microsoft-content">
+            <div class="ms-login-container">
+                <div class="ms-login-box">
+                    <div class="ms-header">
+                        <svg viewBox="0 0 24 24" width="24" height="24" style="margin-bottom: 20px;">
+                            <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+                            <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
+                            <rect x="1" y="13" width="10" height="10" fill="#00A4EF"/>
+                            <rect x="13" y="13" width="10" height="10" fill="#FFB900"/>
+                        </svg>
+                        <h2>Sign in</h2>
+                    </div>
+                    <div class="ms-form">
+                        <div class="ms-input-group">
+                            <input type="email" id="msEmail" placeholder="Email, phone, or Skype" autocomplete="off">
+                        </div>
+                        <p class="ms-helper">No account? <a href="#">Create one!</a></p>
+                        <p class="ms-helper"><a href="#">Can't access your account?</a></p>
+                        <div class="ms-form-actions">
+                            <button class="primary-btn ms-next-btn" onclick="handleMicrosoftNext()">Next</button>
+                        </div>
+                    </div>
+                    <div class="ms-divider">
+                        <span>Sign-in options</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bitb-window" id="bitbApple" style="display:none;">
+        <div class="bitb-titlebar windows-titlebar" id="appleTitlebar">
+            <div class="titlebar-left">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23999'%3E%3Cpath d='M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z'/%3E%3C/svg%3E" alt="" class="titlebar-favicon">
+                <span class="titlebar-title">Sign in with Apple ID</span>
+            </div>
+            <div class="titlebar-controls windows-controls">
+                <button class="win-btn win-minimize" tabindex="-1">
+                    <svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg>
+                </button>
+                <button class="win-btn win-maximize" tabindex="-1">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0" y="0" width="10" height="10" stroke="currentColor" fill="none" stroke-width="1"/></svg>
+                </button>
+                <button class="win-btn win-close" tabindex="-1" onclick="closeBitBPopup('apple')">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><line x1="0" y1="0" x2="10" y2="10" stroke="currentColor" stroke-width="1.2"/><line x1="10" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+                </button>
+            </div>
+            <div class="titlebar-controls macos-controls" style="display:none;">
+                <button class="mac-btn mac-close" onclick="closeBitBPopup('apple')"></button>
+                <button class="mac-btn mac-minimize"></button>
+                <button class="mac-btn mac-maximize"></button>
+            </div>
+        </div>
+        <div class="bitb-addressbar">
+            <div class="addressbar-nav">
+                <button class="nav-btn" tabindex="-1" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.65 8A5.65 5.65 0 1 1 8 2.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 2.35V5.5L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+            <div class="addressbar-url">
+                <svg class="lock-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <rect x="2.5" y="6" width="9" height="6.5" rx="1.5" stroke="#15803d" stroke-width="1.3" fill="none"/>
+                    <path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#15803d" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                </svg>
+                <span class="url-text">
+                    <span class="url-protocol">https://</span>appleid.apple.com<span class="url-path">/auth/authorize?client_id=com.example.app&...</span>
+                </span>
+            </div>
+            <div class="addressbar-actions">
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <button class="nav-btn" tabindex="-1">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="13" r="1" fill="currentColor"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="bitb-content apple-content">
+            <div class="apple-login-container">
+                <div class="apple-login-box">
+                    <div class="apple-logo">
+                        <svg viewBox="0 0 24 24" width="44" height="44" fill="#333">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                    </div>
+                    <h2 class="apple-title">Sign in with Apple ID</h2>
+                    <div class="apple-form">
+                        <div class="apple-input-group">
+                            <label>Apple ID</label>
+                            <input type="email" id="appleEmail" placeholder="example@email.com" autocomplete="off">
+                        </div>
+                        <div class="apple-input-group">
+                            <label>Password</label>
+                            <input type="password" id="applePassword" placeholder="Required" autocomplete="off">
+                        </div>
+                        <button class="apple-signin-btn" onclick="handleAppleSignin()">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M10 5l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="apple-links">
+                        <a href="#">Forgot Apple ID or password?</a>
+                        <p class="apple-privacy">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="4.5" width="9" height="6" rx="1" stroke="#666" stroke-width="1"/><path d="M3.5 4.5V3.5a2.5 2.5 0 0 1 5 0v1" stroke="#666" stroke-width="1"/></svg>
+                            Your Apple ID information is used to enable Apple services when you sign in, including iCloud Keychain.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="detection-panel" id="detectionPanel" style="display:none;">
+        <div class="detection-header">
+            <span class="detection-icon">🔒</span>
+            <h3>BitB Detection Demo</h3>
+            <button class="detection-close" onclick="closeDetectionPanel()">✕</button>
+        </div>
+        <div class="detection-body">
+            <div class="detection-item detected">
+                <span class="check">✓</span>
+                <p><strong>자격 증명 입력 감지</strong> — 사용자가 이메일/비밀번호를 입력했습니다</p>
+            </div>
+            <div class="detection-item">
+                <span class="check">✓</span>
+                <p><strong>가짜 도메인</strong> — 주소 표시줄의 URL은 실제로 렌더링된 HTML입니다</p>
+            </div>
+            <div class="detection-item">
+                <span class="check">✓</span>
+                <p><strong>드래그 제한</strong> — 이 창은 브라우저 뷰포트 밖으로 이동할 수 없습니다</p>
+            </div>
+            <div class="detection-item">
+                <span class="check">✓</span>
+                <p><strong>작업 표시줄 부재</strong> — OS 작업 표시줄에 별도의 창이 표시되지 않습니다</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
